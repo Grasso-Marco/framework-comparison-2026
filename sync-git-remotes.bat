@@ -3,11 +3,11 @@ setlocal enabledelayedexpansion
 
 REM Define remote names and URLs
 set GITHUB_NAME=github
-set GITHUB_URL=https://github.com/Grasso-Marco/framework-comparison-2026.git
+set GITHUB_URL=git@github.com:Grasso-Marco/framework-comparison-2026.git
 set GITLAB_NAME=gitlab
-set GITLAB_URL=https://gitlab.com/MarcoGrasso/framework-comparison-2026.git
+set GITLAB_URL=git@gitlab.com:MarcoGrasso/framework-comparison-2026.git
 set BITBUCKET_NAME=bitbucket
-set BITBUCKET_URL=https://grasso-marco-admin@bitbucket.org/grasso-marco/framework-comparison-2026.git
+set BITBUCKET_URL=git@ssh.bitbucket.org:grasso-marco/framework-comparison-2026.git
 
 REM Show current remotes
 echo Current git remotes:
