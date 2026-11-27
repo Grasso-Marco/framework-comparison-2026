@@ -1,0 +1,64 @@
+<form class="form" novalidate (submit)="handleSubmit($event)">
+  @if (formError(); as message) {
+    <div class="alert" role="alert">{{ message }}</div>
+  }
+
+  <div class="field">
+    <label class="field__label" for="title">Title *</label>
+    <input id="title" class="input" [formField]="taskForm.title" />
+    @if (attempted() && taskForm.title().errors()[0]; as error) {
+      <p class="field__error">{{ error.message }}</p>
+    }
+  </div>
+
+  <div class="field">
+    <label class="field__label" for="descriptionShort">Short description</label>
+    <input id="descriptionShort" class="input" [formField]="taskForm.descriptionShort" />
+    @if (attempted() && taskForm.descriptionShort().errors()[0]; as error) {
+      <p class="field__error">{{ error.message }}</p>
+    }
+  </div>
+
+  <div class="field">
+    <label class="field__label" for="descriptionLong">Long description</label>
+    <textarea id="descriptionLong" class="input" rows="6" [formField]="taskForm.descriptionLong"></textarea>
+    @if (attempted() && taskForm.descriptionLong().errors()[0]; as error) {
+      <p class="field__error">{{ error.message }}</p>
+    }
+  </div>
+
+  <div class="field-row">
+    <div class="field">
+      <label class="field__label" for="status">Status</label>
+      <select id="status" class="input" [formField]="taskForm.status">
+        @for (option of statusOptions; track option.value) {
+          <option [value]="option.value">{{ option.label }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="priority">Priority</label>
+      <select id="priority" class="input" [formField]="taskForm.priority">
+        @for (option of priorityOptions; track option.value) {
+          <option [value]="option.value">{{ option.label }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="dueDate">Due date</label>
+      <input id="dueDate" type="date" class="input" [formField]="taskForm.dueDate" />
+      @if (attempted() && taskForm.dueDate().errors()[0]; as error) {
+        <p class="field__error">{{ error.message }}</p>
+      }
+    </div>
+  </div>
+
+  <div class="form__actions">
+    <button type="submit" class="btn btn--primary" [disabled]="taskForm().submitting()">
+      {{ taskForm().submitting() ? 'Saving…' : submitLabel() }}
+    </button>
+    <a [routerLink]="cancelTo()" class="btn">Cancel</a>
+  </div>
+</form>

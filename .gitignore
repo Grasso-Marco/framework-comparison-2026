@@ -1,0 +1,45 @@
+# Node / TypeScript
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+coverage/
+.vite/
+.angular/
+.svelte-kit/
+vitepress/.vitepress/cache/
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# PHP / Symfony / Laravel
+vendor/
+var/
+# Laravel: compiled views and discovered packages (the .gitkeep files keep the folders)
+backend/laravel/storage/framework/views/*.php
+backend/laravel/bootstrap/cache/*.php
+
+# .NET
+bin/
+obj/
+.vs/
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+
+# Environment files
+.env
+.env.local
+# Symfony keeps its defaults in a committed .env
+!backend/symfony/.env
+# Laravel too (no secrets, see backend/laravel/.env)
+!backend/laravel/.env
+
+# SQLite journal files (database/tasks.db itself IS committed)
+database/*.db-wal
+database/*.db-shm

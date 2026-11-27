@@ -1,0 +1,12 @@
+@if (loading()) {
+  <app-loading-state message="Loading task…" />
+} @else if (error() || !task()) {
+  <app-error-state [message]="error()?.message ?? 'Task not found'" [retryable]="error()?.status !== 404" (retry)="reload()">
+    <a routerLink="/tasks">Back to tasks</a>
+  </app-error-state>
+} @else if (task(); as task) {
+  <h1>Edit task</h1>
+  <div class="card">
+    <app-task-form [task]="task" submitLabel="Save changes" [cancelTo]="'/tasks/' + task.id" [save]="save" />
+  </div>
+}

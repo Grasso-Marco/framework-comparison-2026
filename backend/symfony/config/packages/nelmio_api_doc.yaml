@@ -1,0 +1,28 @@
+# OpenAPI document, generated from the controller attributes and the models.
+# Scalar renders it at /docs (see config/routes/nelmio_api_doc.yaml).
+nelmio_api_doc:
+    html_config:
+        assets_mode: offline # the Scalar script is part of the bundle, no CDN needed
+    documentation:
+        info:
+            title: Tasks API (Symfony)
+            version: 1.0.0
+        components:
+            schemas:
+                Error:
+                    type: object
+                    required: [message, errors]
+                    properties:
+                        message: { type: string }
+                        errors:
+                            type: array
+                            items:
+                                type: object
+                                required: [field, message]
+                                properties:
+                                    field: { type: string }
+                                    message: { type: string }
+    areas:
+        default:
+            path_patterns:
+                - ^/api

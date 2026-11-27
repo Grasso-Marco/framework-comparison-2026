@@ -1,0 +1,41 @@
+<h1>Statistics</h1>
+
+@if (loading()) {
+  <app-loading-state message="Calculating statistics…" />
+} @else if (error(); as error) {
+  <app-error-state [message]="error.message" retryable (retry)="reload()" />
+} @else if (tasks(); as tasks) {
+  <section class="stats-section">
+    <h2>Total</h2>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-card__value">{{ tasks.length }}</span>
+        <span class="stat-card__label">Tasks</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-section">
+    <h2>By status</h2>
+    <div class="stats-grid">
+      @for (option of statusOptions; track option.value) {
+        <div class="stat-card">
+          <span class="stat-card__value">{{ count(tasks, 'status', option.value) }}</span>
+          <span class="stat-card__label">{{ option.label }}</span>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="stats-section">
+    <h2>By priority</h2>
+    <div class="stats-grid">
+      @for (option of priorityOptions; track option.value) {
+        <div class="stat-card">
+          <span class="stat-card__value">{{ count(tasks, 'priority', option.value) }}</span>
+          <span class="stat-card__label">{{ option.label }}</span>
+        </div>
+      }
+    </div>
+  </section>
+}

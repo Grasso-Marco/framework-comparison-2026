@@ -1,0 +1,16 @@
+<header class="navbar">
+  <nav class="navbar__inner">
+    <a routerLink="/tasks" class="navbar__brand">ToDo</a>
+    <div class="navbar__links">
+      <a routerLink="/tasks" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="navbar__link">Tasks</a>
+      <a routerLink="/tasks/new" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="navbar__link">New task</a>
+      <a routerLink="/stats" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="navbar__link">Stats</a>
+    </div>
+    <button type="button" class="btn" [attr.aria-label]="'Switch to ' + next() + ' mode'" (click)="themeService.toggle()">
+      {{ themeService.theme() === 'dark' ? '☀ Light' : '☾ Dark' }}
+    </button>
+  </nav>
+</header>
+<main>
+  <router-outlet />
+</main>

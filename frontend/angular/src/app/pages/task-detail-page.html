@@ -1,0 +1,37 @@
+@if (loading()) {
+  <app-loading-state message="Loading task…" />
+} @else if (error() || !task()) {
+  <app-error-state [message]="error()?.message ?? 'Task not found'" [retryable]="error()?.status !== 404" (retry)="reload()">
+    <a routerLink="/tasks">Back to tasks</a>
+  </app-error-state>
+} @else if (task(); as task) {
+  <article class="card">
+    <div class="detail__header">
+      <h1>{{ task.title }}</h1>
+      <app-badges [status]="task.status" [priority]="task.priority" />
+    </div>
+
+    <dl class="detail-list">
+      <dt>Short description</dt>
+      <dd>{{ task.descriptionShort ?? '—' }}</dd>
+      <dt>Long description</dt>
+      <dd>{{ task.descriptionLong ?? '—' }}</dd>
+      <dt>Due date</dt>
+      <dd>{{ task.dueDate ? formatDueDate(task.dueDate) : '—' }}</dd>
+      <dt>Created</dt>
+      <dd>{{ formatDateTime(task.dateCreated) }}</dd>
+    </dl>
+
+    @if (deleteError(); as message) {
+      <div class="alert" role="alert">{{ message }}</div>
+    }
+
+    <div class="detail__actions">
+      <a [routerLink]="['/tasks', task.id, 'edit']" class="btn btn--primary">Edit</a>
+      <button type="button" class="btn btn--danger" [disabled]="deleting()" (click)="handleDelete()">
+        {{ deleting() ? 'Deleting…' : 'Delete' }}
+      </button>
+      <a routerLink="/tasks" class="btn">Back to list</a>
+    </div>
+  </article>
+}

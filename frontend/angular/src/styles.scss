@@ -1,0 +1,6 @@
+@use '../../shared/styles/main';
+
+// Component host elements are inline by default, the layout needs the root as a block
+app-root {
+  display: block;
+}
